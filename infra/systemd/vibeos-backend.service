@@ -1,0 +1,28 @@
+[Unit]
+Description=VibeOS Backend
+Documentation=https://github.com/filuppywear/vibeos2
+After=network.target postgresql.service redis.service
+Requires=postgresql.service redis.service
+
+[Service]
+Type=simple
+User=vibeos
+Group=vibeos
+WorkingDirectory=/opt/vibeos/backend
+EnvironmentFile=/opt/vibeos/.env
+ExecStart=/usr/bin/node dist/index.js
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=vibeos-backend
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/vibeos /opt/vibeos/data /opt/vibeos/logs
+
+[Install]
+WantedBy=multi-user.target
